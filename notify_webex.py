@@ -20,9 +20,10 @@ if critical > 0 or high > 0:
 else:
     msg = "SECURITY CHECK PASSED: 0 Critical or High vulnerabilities found."
 
-requests.post(
+resp = requests.post(
     "https://webexapis.com/v1/messages",
     headers={"Authorization": f"Bearer {os.environ['WEBEX_TOKEN']}"},
     json={"roomId": os.environ["WEBEX_ROOM_ID"], "text": msg}
 )
+print("Webex status:", resp.status_code, resp.text)
 print(msg)
